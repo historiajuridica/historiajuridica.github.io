@@ -89,6 +89,14 @@ footer .marca{font-size:1.25rem;font-style:italic;color:var(--gold);margin-botto
 .redes{display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:18px 0 2px;
   font-family:var(--sans);font-size:.88rem;color:var(--muted)}
 .redes .lbl{font-weight:600;margin-right:2px}
+.mapas{margin:26px 0 8px}
+.mapas h2{font-family:var(--display,Georgia,serif);font-weight:500;font-size:1.5rem;margin:0 0 4px}
+.mapas-lista{display:grid;gap:10px;margin-top:10px}
+.mapa{display:grid;gap:2px;padding:12px 16px;border:1px solid #c9bb9c;border-left:5px solid #a8771a;border-radius:6px;background:#f7f1e2;color:inherit;text-decoration:none}
+.mapa:hover{background:#efe5cc}
+.mapa-tit{font-weight:600;font-size:1.08rem;color:#80201e}
+.mapa-desc{font-size:.95rem}
+.mapa-fecha{font-size:.85rem;color:#7d6a52}
 .vacio{display:none;text-align:center;color:var(--muted);padding:34px 0;font-style:italic}
 
 @media(max-width:520px){
@@ -111,6 +119,15 @@ footer .marca{font-size:1.25rem;font-style:italic;color:var(--gold);margin-botto
     <p>Esta página reúne los libros que voy comentando en <strong>Historia Jurídica</strong>, agrupados por la serie temática a la que pertenecen. Crece cada semana: cada obra aparece aquí el mismo día en que se publica su reseña.</p>
     <p>No son novedades. Son libros que se sostienen por su recepción académica —reediciones, traducciones, presencia constante en la bibliografía de tesis y seminarios—, elegidos por su utilidad para la historia del derecho y de las instituciones. <strong>Cada ficha se verificó en la portada y la página legal del propio ejemplar</strong>, nunca en el nombre del archivo ni de memoria.</p>
     <p class="small">Puede filtrar por serie o buscar por autor, título o materia. Donde existe una edición institucional de acceso abierto o un ejemplar en dominio público, el enlace remite además a esa fuente; véase la nota sobre procedencia al final de la página.</p>
+  </section>
+
+  <section class="mapas" id="mapas">
+    <h2>Mapas interactivos</h2>
+    <p class="small">Mapas con línea de tiempo, fichas y fuentes. En el teléfono, deslice hacia abajo: debajo de cada mapa están las fichas, las listas y la forma de citarlo.</p>
+    <div class="mapas-lista">
+      <a class="mapa" href="https://historiajuridica.github.io/concilios-americanos/" data-fecha="2026-12-01"><span class="mapa-tit">Concilios provinciales de México, 1555-1897</span><span class="mapa-desc">Los nueve concilios provinciales celebrados en México, con fechas, asistencia, aprobación y fuentes; primera capa de un mapa de los concilios de la América hispana y Filipinas.</span><span class="mapa-fecha">Publicado el 1 de diciembre de 2026</span></a>
+      <a class="mapa" href="https://historiajuridica.github.io/sedes-episcopales/" data-fecha="2026-11-17"><span class="mapa-tit">Sedes episcopales de México, 1519-1899</span><span class="mapa-desc">Erección, traslados y concilios provinciales de las sedes episcopales de México.</span><span class="mapa-fecha">Publicado el 17 de noviembre de 2026</span></a>
+    </div>
   </section>
 
   <div class="redes">
@@ -3717,7 +3734,7 @@ footer .marca{font-size:1.25rem;font-style:italic;color:var(--gold);margin-botto
 
   <footer>
     <div class="marca">Historia Jurídica</div>
-    <div>Biblioteca de descargas · 289 obras · actualizada en Noviembre de 2026</div>
+    <div>Biblioteca de descargas · 289 obras · actualizada en Diciembre de 2026</div>
   </footer>
 </main>
 
