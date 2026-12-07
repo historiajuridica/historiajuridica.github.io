@@ -38,6 +38,8 @@ button:focus-visible,input:focus-visible,.item:focus-visible,.chip:focus-visible
 .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 24px;border-top:1px solid var(--line)}
 .ctrl input[type=range]{flex:1 1 260px;accent-color:var(--oxblood)}
 .ctrl .lbl{color:var(--muted);font-size:15px}
+.ctrl .abajo{margin-left:auto;font-size:15px;color:var(--oxblood);text-decoration:none;border-bottom:1px dotted currentColor;white-space:nowrap}
+.ctrl .abajo:hover{border-bottom-style:solid}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 24px 14px;font-size:15px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
@@ -113,6 +115,7 @@ footer a{color:var(--oxblood)}
       <button id="snd" aria-pressed="true" title="Activar o silenciar el sonido">🔊 Sonido</button>
       <label class="lbl" for="year">Año</label>
       <input type="range" id="year" step="1">
+      <a class="abajo" href="#pie" title="Ir a las fuentes y a la referencia para citar">Fuentes y cómo citar ↓</a>
     </div>
     <div class="legend" id="legend"></div>
   </div>
@@ -124,7 +127,7 @@ footer a{color:var(--oxblood)}
     <div class="list" id="slist"></div>
   </aside>
 </main>
-<footer>
+<footer id="pie">
   <div class="cite">
     <h3>Cómo citar este mapa</h3>
     <p id="citetxt"></p>
@@ -347,6 +350,10 @@ document.getElementById('copy').addEventListener('click',async()=>{const el=docu
   try{await navigator.clipboard.writeText(el.innerText);msg.textContent='Referencia copiada.';}
   catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Quedó seleccionada: cópiela con Ctrl+C o Cmd+C.';}});
 render();
+
+// En pantallas anchas, el mapa se ajusta a la altura de la ventana para que los controles, la leyenda y el enlace a las fuentes se vean sin deslizar
+function ajustarAlto(){const sv=document.getElementById('map');if(innerWidth<=980){sv.style.width='';sv.style.margin='';return;}const hd=document.querySelector('header').offsetHeight,ct=document.querySelector('.ctrl').offsetHeight,lg=document.getElementById('legend').offsetHeight;const vb=sv.viewBox.baseVal,disp=Math.max(300,innerHeight-hd-ct-lg-22),col=sv.parentElement.clientWidth;sv.style.width=Math.min(col,disp*vb.width/vb.height)+'px';sv.style.margin='0 auto';}
+addEventListener('resize',ajustarAlto);ajustarAlto();
 </script>
 </body>
 </html>
