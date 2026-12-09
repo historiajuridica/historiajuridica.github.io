@@ -45,7 +45,9 @@ button:focus-visible,input:focus-visible,.item:focus-visible,.chip:focus-visible
 .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 24px;border-top:1px solid var(--line)}
 .ctrl input[type=range]{flex:1 1 260px;accent-color:var(--oxblood)}
 .ctrl .lbl{color:var(--muted);font-size:15px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 24px 14px;font-size:15px;color:var(--muted)}
+.ctrl .abajo{margin-left:auto;font-size:16.5px;font-weight:700;color:var(--paper);background:var(--oxblood);text-decoration:none;white-space:nowrap;padding:6px 14px;border-radius:4px;border:1px solid var(--oxblood)}
+.ctrl .abajo:hover,.ctrl .abajo:focus-visible{background:var(--paper);color:var(--oxblood)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:6px 24px 14px;font-size:16.5px;font-weight:600;color:var(--ink)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .ring{width:16px;height:16px;border-radius:50%;border:3px solid var(--gold);display:inline-flex;align-items:center;justify-content:center}
@@ -121,8 +123,9 @@ footer a{color:var(--oxblood)}
       <button id="play" aria-label="Reproducir la cronología">▶ Reproducir</button>
       <label class="lbl" for="year">Año</label>
       <input type="range" id="year" min="1519" max="1900" step="1" value="1900">
+      <a class="abajo" href="#pie" title="Ir a las fuentes y a la referencia para citar">Fuentes y cómo citar ↓</a>
     </div>
-    <div class="legend">
+    <div class="legend" id="legend">
       <span><i class="dot" style="background:var(--s16)"></i>Erigida en el s. XVI</span>
       <span><i class="dot" style="background:var(--s17)"></i>s. XVII</span>
       <span><i class="dot" style="background:var(--s18)"></i>s. XVIII</span>
@@ -144,7 +147,7 @@ footer a{color:var(--oxblood)}
     <div class="list" id="slist"></div>
   </aside>
 </main>
-<footer>
+<footer id="pie">
   <div class="cite">
     <h3>Cómo citar este mapa</h3>
     <p id="citetxt">López Valencia, Leopoldo, <i>Sedes episcopales de México, 1519-1899</i> [mapa interactivo], 2026, en https://historiajuridica.github.io/sedes-episcopales/, consultado el <span id="hoy"></span>.</p>
@@ -283,6 +286,10 @@ document.getElementById('copy').addEventListener('click',async()=>{const txt=doc
   try{await navigator.clipboard.writeText(txt);msg.textContent='Referencia copiada.';}
   catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('citetxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Quedó seleccionada: cópiala con Ctrl+C o Cmd+C.';}});
 render();
+
+// En pantallas anchas, el mapa se ajusta a la altura de la ventana para que los controles, la leyenda y el enlace a las fuentes se vean sin deslizar (igual que en el mapa de concilios)
+function ajustarAlto(){const sv=document.getElementById('map');if(innerWidth<=980){sv.style.width='';sv.style.margin='';return;}const hd=document.querySelector('header').offsetHeight,ct=document.querySelector('.ctrl').offsetHeight,lg=document.getElementById('legend').offsetHeight;const vb=sv.viewBox.baseVal,disp=Math.max(300,innerHeight-hd-ct-lg-22),col=sv.parentElement.clientWidth;sv.style.width=Math.min(col,disp*vb.width/vb.height)+'px';sv.style.margin='0 auto';}
+addEventListener('resize',ajustarAlto);ajustarAlto();
 </script>
 </body>
 </html>
