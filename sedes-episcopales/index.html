@@ -93,6 +93,8 @@ footer a{color:var(--oxblood)}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.cl{stroke-dashoffset:0}}
 </style>
+<!-- Estadísticas de visitas sin cookies (GoatCounter, cuenta historiajuridica; indicación del 9-dic-2026) -->
+<script data-goatcounter="https://historiajuridica.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header>
@@ -290,6 +292,10 @@ render();
 // En pantallas anchas, el mapa se ajusta a la altura de la ventana para que los controles, la leyenda y el enlace a las fuentes se vean sin deslizar (igual que en el mapa de concilios)
 function ajustarAlto(){const sv=document.getElementById('map');if(innerWidth<=980){sv.style.width='';sv.style.margin='';return;}const hd=document.querySelector('header').offsetHeight,ct=document.querySelector('.ctrl').offsetHeight,lg=document.getElementById('legend').offsetHeight;const vb=sv.viewBox.baseVal,disp=Math.max(300,innerHeight-hd-ct-lg-22),col=sv.parentElement.clientWidth;sv.style.width=Math.min(col,disp*vb.width/vb.height)+'px';sv.style.margin='0 auto';}
 addEventListener('resize',ajustarAlto);ajustarAlto();
+</script>
+<script>
+// Cuenta como evento el uso del botón «Reproducir» (GoatCounter).
+(function(){var b=document.getElementById('play');if(b)b.addEventListener('click',function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'reproducir'+location.pathname,title:'Reproducir · '+document.title,event:true});});})();
 </script>
 </body>
 </html>

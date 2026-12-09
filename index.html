@@ -104,6 +104,8 @@ footer .marca{font-size:1.25rem;font-style:italic;color:var(--gold);margin-botto
   .n{grid-row:auto;font-size:1.05rem;margin-bottom:4px}
 }
 </style>
+<!-- Estadísticas de visitas sin cookies (GoatCounter, cuenta historiajuridica; indicación del 9-dic-2026) -->
+<script data-goatcounter="https://historiajuridica.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -4149,6 +4151,10 @@ footer .marca{font-size:1.25rem;font-style:italic;color:var(--gold);margin-botto
   window.addEventListener('hashchange', desdeLaDireccion);
   desdeLaDireccion();
 })();
+</script>
+<script>
+// Cuenta como evento cada clic en «Descargar PDF» o «Leer en abierto», con el título de la obra (GoatCounter).
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.btn.pri');if(!a||!window.goatcounter||!window.goatcounter.count)return;var art=a.closest('article'),h=art&&art.querySelector('h2'),t=h?h.textContent.trim():a.href;window.goatcounter.count({path:'descarga/'+t.slice(0,100),title:t,event:true});});
 </script>
 </body>
 </html>
